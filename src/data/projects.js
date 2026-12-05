@@ -1,0 +1,68 @@
+export const featuredProjects = [
+  {
+    id: "indoor-positioning",
+    tag: "ML research",
+    image: "/assets/images/projects/indoor-positioning.jpg",
+    alt: "Pose estimation skeleton surrounded by Wi-Fi signal arcs",
+    width: 1400,
+    height: 1050,
+    title: "Indoor Positioning & Pose Estimation",
+    text: "A deep learning pipeline for device-free indoor positioning, activity recognition and 3D pose estimation using Wi-Fi CSI, RTT and BLE signals.",
+    cta: { label: "Read the full write-up", href: "/resume", icon: "arrow-right" },
+  },
+  {
+    id: "recruitflow",
+    tag: "Full-stack tool",
+    image: "/assets/images/projects/recruitflow.png",
+    alt: "RecruitFlow overview screen with pipeline KPIs and a 14-day dispatch chart",
+    width: 1800,
+    height: 1125,
+    title: "RecruitFlow",
+    titleHref: "https://github.com/gh-ayanokoji/recruitflow",
+    text: "A Node + React console for a full C2C recruiting outreach pipeline — filtered LinkedIn lead scraping, JD-tailored resumes, threaded cold email, IMAP reply sync and analytics.",
+    cta: {
+      label: "View on GitHub",
+      href: "https://github.com/gh-ayanokoji/recruitflow",
+      icon: "external",
+      external: true,
+    },
+  },
+  {
+    id: "skribblay",
+    tag: "Real-time web app",
+    image: "/assets/images/projects/skribbl-clone.jpg",
+    alt: "Skribblay game screen",
+    width: 772,
+    height: 896,
+    title: "Skribblay",
+    titleHref: "https://github.com/gh-ayanokoji/skribble-clone",
+    text: "A real-time multiplayer drawing and guessing game with live canvas sync, chat guessing, avatars, timed rounds and a leaderboard.",
+    cta: {
+      label: "View on GitHub",
+      href: "https://github.com/gh-ayanokoji/skribble-clone",
+      icon: "external",
+      external: true,
+    },
+  },
+];
+
+export const allProjects = [
+  ...featuredProjects,
+  {
+    id: "resume-builder",
+    tag: "Web app",
+    image: "/assets/images/projects/resume-builder.jpg",
+    alt: "Dynamic Resume Builder landing page",
+    width: 922,
+    height: 762,
+    title: "Dynamic Resume Builder",
+    titleHref: "https://github.com/gh-ayanokoji/resume-builder",
+    text: "A React + Redux resume builder with Firebase authentication, live preview, colour themes and PDF export.",
+    cta: {
+      label: "View on GitHub",
+      href: "https://github.com/gh-ayanokoji/resume-builder",
+      icon: "external",
+      external: true,
+    },
+  },
+];
