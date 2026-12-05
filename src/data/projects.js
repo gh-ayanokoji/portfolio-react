@@ -7,6 +7,7 @@ export const featuredProjects = [
     width: 1400,
     height: 1050,
     title: "Indoor Positioning & Pose Estimation",
+    titleHref: "https://github.com/gh-ayanokoji/Indoor-Positioning-Human-Sensing-and-Pose-Estimation",
     text: "A deep learning pipeline for device-free indoor positioning, activity recognition and 3D pose estimation using Wi-Fi CSI, RTT and BLE signals.",
     cta: { label: "Read the full write-up", href: "/resume", icon: "arrow-right" },
   },

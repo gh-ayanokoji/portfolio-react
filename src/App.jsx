@@ -1,21 +1,47 @@
+import { useEffect, useState } from "react";
 import { Route, Routes } from "react-router-dom";
-import Layout from "./components/Layout";
-import Home from "./pages/Home";
-import Projects from "./pages/Projects";
-import Resume from "./pages/Resume";
-import VideoEdits from "./pages/VideoEdits";
-import NotFound from "./pages/NotFound";
+import { WindowManagerProvider } from "./os/WindowManagerContext";
+import MacDesktop from "./components/os/MacDesktop";
+import IosDevice from "./components/os/IosDevice";
+
+function useIsMobileOrTablet() {
+  const [isMobileOrTablet, setIsMobileOrTablet] = useState(() =>
+    typeof window !== "undefined" ? window.matchMedia("(max-width: 1024px)").matches : false
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 1024px)");
+    const onChange = (e) => setIsMobileOrTablet(e.matches);
+    setIsMobileOrTablet(mq.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+
+  return isMobileOrTablet;
+}
+
+function DesktopRoute({ initialAppId = "about" }) {
+  const isMobileOrTablet = useIsMobileOrTablet();
+
+  return (
+    <WindowManagerProvider initialAppId={initialAppId}>
+      {isMobileOrTablet ? (
+        <IosDevice startOnHome={initialAppId === "about"} />
+      ) : (
+        <MacDesktop />
+      )}
+    </WindowManagerProvider>
+  );
+}
 
 export default function App() {
   return (
     <Routes>
-      <Route element={<Layout />}>
-        <Route index element={<Home />} />
-        <Route path="projects" element={<Projects />} />
-        <Route path="resume" element={<Resume />} />
-        <Route path="video-edits" element={<VideoEdits />} />
-        <Route path="*" element={<NotFound />} />
-      </Route>
+      <Route index element={<DesktopRoute initialAppId="about" />} />
+      <Route path="projects" element={<DesktopRoute initialAppId="projects" />} />
+      <Route path="resume" element={<DesktopRoute initialAppId="resume" />} />
+      <Route path="video-edits" element={<DesktopRoute initialAppId="edits" />} />
+      <Route path="*" element={<DesktopRoute initialAppId="about" />} />
     </Routes>
   );
 }
